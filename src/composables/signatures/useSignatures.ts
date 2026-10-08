@@ -180,10 +180,10 @@ function ensureContactFields(signature: Signature) {
   })
   const standard = ensureField(signature, {
     id: 'phone-standard',
-    label: 'Poste',
+    label: 'Ligne directe',
     main: true,
-    type: 'text',
-    value: '10X',
+    type: 'phone',
+    value: '',
   })
 
   if (!appointment.label || sameLabel(appointment, 'Prendre RDV')) {
@@ -202,15 +202,14 @@ function ensureContactFields(signature: Signature) {
     mobile.value = '04 23 50 02 70'
   }
 
-  if (!standard.label || sameLabel(standard, 'Standard')) {
-    standard.label = 'Poste'
+  const wasExtension = sameLabel(standard, 'Poste') || sameLabel(standard, 'Standard')
+  if (wasExtension && /^[\dX]{1,4}$/i.test(standard.value.trim())) {
+    standard.value = ''
   }
-
-  if (!standard.value) {
-    standard.value = '10X'
+  if (!standard.label || wasExtension || sameLabel(standard, 'Ligne direct')) {
+    standard.label = 'Ligne directe'
   }
-
-  standard.inlineWith = mobile.id
+  delete standard.inlineWith
 
   if (email && (!email.value || email.value === 'prenom.nom@acadenice.fr')) {
     email.value = 'prenom@acadenice.fr'

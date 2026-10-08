@@ -60,11 +60,10 @@ export function useTemplateData() {
       },
       {
         id: 'phone-standard',
-        inlineWith: 'phone-mobile',
-        label: 'Poste',
-        type: 'text',
+        label: 'Ligne directe',
+        type: 'phone',
         main: true,
-        value: '10X',
+        value: '',
       },
       {
         id: 'appointment-link',

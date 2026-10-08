@@ -31,7 +31,7 @@ const defaultLabels: Record<string, string> = {
   'email-address': 'Email',
   'appointment-link': 'Prendre rendez-vous',
   'phone-mobile': 'Standard',
-  'phone-standard': 'Poste',
+  'phone-standard': 'Ligne directe',
 }
 
 const fallbackLabel = computed(() => {
@@ -61,7 +61,7 @@ const valuePlaceholder = computed(() => {
     'email-address': 'prenom@exemple.fr',
     'appointment-link': 'https://cal.acadenice.com/prénom/rdv',
     'phone-mobile': '04 23 50 02 70',
-    'phone-standard': '10X',
+    'phone-standard': '06 00 00 00 00',
   }
 
   if (placeholders[localValue.value.id ?? '']) return placeholders[localValue.value.id ?? '']

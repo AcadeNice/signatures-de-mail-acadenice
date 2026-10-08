@@ -180,7 +180,7 @@ function ensureContactFields(signature: Signature) {
   })
   const standard = ensureField(signature, {
     id: 'phone-standard',
-    label: 'Ligne directe',
+    label: 'Portable',
     main: true,
     type: 'phone',
     value: '',
@@ -206,8 +206,8 @@ function ensureContactFields(signature: Signature) {
   if (wasExtension && /^[\dX]{1,4}$/i.test(standard.value.trim())) {
     standard.value = ''
   }
-  if (!standard.label || wasExtension || sameLabel(standard, 'Ligne direct')) {
-    standard.label = 'Ligne directe'
+  if (!standard.label || wasExtension || sameLabel(standard, 'Ligne direct') || sameLabel(standard, 'Ligne directe')) {
+    standard.label = 'Portable'
   }
   delete standard.inlineWith
 

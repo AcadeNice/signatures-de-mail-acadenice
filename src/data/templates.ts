@@ -60,7 +60,7 @@ export function useTemplateData() {
       },
       {
         id: 'phone-standard',
-        label: 'Ligne directe',
+        label: 'Portable',
         type: 'phone',
         main: true,
         value: '',

@@ -31,7 +31,7 @@ const defaultLabels: Record<string, string> = {
   'email-address': 'Email',
   'appointment-link': 'Prendre rendez-vous',
   'phone-mobile': 'Standard',
-  'phone-standard': 'Ligne directe',
+  'phone-standard': 'Portable',
 }
 
 const fallbackLabel = computed(() => {

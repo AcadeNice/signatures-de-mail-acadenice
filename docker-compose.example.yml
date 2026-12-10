@@ -2,7 +2,10 @@ version: '3.8'
 
 services:
   mysigmail:
-    build: .
+    build:
+      context: .
+      args:
+        SOURCE_REVISION: ${SOURCE_REVISION:?Indiquez le SHA complet du commit construit}
     labels:
       - traefik.enable=true
       - traefik.docker.network=network_name

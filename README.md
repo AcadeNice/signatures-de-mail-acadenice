@@ -95,9 +95,18 @@ Adaptez ensuite :
 
 ### 3. Construire et lancer l’application
 
+Partez d’un checkout propre du commit public à déployer. Si vous réutilisez un
+`docker-compose.yml` local, reprenez le bloc `build.args` de l’exemple.
+
 ```bash
+export SOURCE_REVISION="$(git rev-parse HEAD)"
 docker compose up -d --build
 ```
+
+Le build intègre ce SHA complet dans le lien « Code source de cette version
+(AGPL v3) ». Avec `docker build`, transmettez-le via `--build-arg SOURCE_REVISION`.
+Un build Bun depuis un checkout Git utilise le commit courant par défaut.
+Vérifiez après déploiement que le lien ouvre ce commit sans authentification.
 
 Traefik détecte le service grâce aux labels. Vérifiez le routage (dashboard Traefik, `curl https://votre-domaine`) et la génération du certificat TLS.
 

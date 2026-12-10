@@ -9,7 +9,8 @@ RUN bun install
 
 # Build de l'application
 COPY . .
-RUN bun run build
+ARG SOURCE_REVISION
+RUN SOURCE_REVISION="$SOURCE_REVISION" bun run build
 
 # Image finale avec Apache et Node.js
 FROM oven/bun:1

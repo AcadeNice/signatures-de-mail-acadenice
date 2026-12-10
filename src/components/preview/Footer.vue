@@ -5,6 +5,8 @@ import { version } from '../../../package.json'
 
 const year = new Date().getFullYear()
 const githubRepoUrl = 'https://github.com/AcadeNice/signatures-de-mail-acadenice'
+const sourceRevision = import.meta.env.VITE_SOURCE_REVISION
+const sourceUrl = sourceRevision ? `${githubRepoUrl}/tree/${sourceRevision}` : undefined
 
 const links = computed(() => [
   { name: 'Acadenice', href: 'https://acadenice.fr/' },
@@ -18,16 +20,36 @@ const links = computed(() => [
     data-footer
     class="text-xs text-muted-foreground text-right space-y-1"
   >
-    <p style="margin-left:auto;margin-bottom:.5rem;max-width:34rem;text-align:right;font-size:.75rem;line-height:1.25rem;">
+    <p
+      style="
+        margin-left: auto;
+        margin-bottom: 0.5rem;
+        max-width: 34rem;
+        text-align: right;
+        font-size: 0.75rem;
+        line-height: 1.25rem;
+      "
+    >
       Cette application est un
       <a
         :href="githubRepoUrl"
         target="_blank"
         rel="noreferrer"
         class="font-semibold text-primary underline-offset-4 hover:underline"
-      >fork d’une application open source</a>,
-      modifiée pour nos besoins et offerte à nos étudiants ainsi qu’à toute personne qui en a
+      >fork d’une application open source</a>, modifiée pour nos besoins et offerte à nos étudiants ainsi qu’à toute personne qui en a
       besoin.
+    </p>
+
+    <p
+      v-if="sourceUrl"
+      class="py-1"
+    >
+      <a
+        :href="sourceUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-sm font-semibold text-primary underline underline-offset-4"
+      >Code source de cette version (AGPL v3)</a>
     </p>
 
     <div>
